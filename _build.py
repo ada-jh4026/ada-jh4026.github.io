@@ -23,9 +23,6 @@ catalog = [
         ('DeepSeek-R1-Distill-Qwen-1.5B-4-bit-QLoRA-COT', 'DeepSeek CoT Lab', 'QLoRA',
          'Test whether shorter, verified reasoning traces preserve math accuracy at a fixed training budget.',
          '固定训练词元预算，研究较短且答案经过验证的推理链能否保留数学解题准确率。'),
-        ('BLG-Bin-2026MSI-', 'Bin · MSI 2026', 'Python',
-         'Track how topics and sentiment around esports player Bin change on Weibo.',
-         '用关键词、主题模型和情感时间序列分析微博上围绕电竞选手 Bin 的讨论。'),
     ]),
     (('Applications & tools', '应用与工具'), [
         ('NooNooBook', 'NooNooBook', 'Flutter · Python',
