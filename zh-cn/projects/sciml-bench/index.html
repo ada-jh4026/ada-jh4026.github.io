@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SciML Bench · Carlos Hu</title><link rel="canonical" href="https://ada-jh4026.github.io/zh-cn/projects/sciml-bench/">
+<link rel="icon" href="/img/avatar_hu17946783734494809016.png"><link rel="alternate" type="application/rss+xml" href="/zh-cn/index.xml">
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script></head>
+<body><header><a class="brand" href="/zh-cn/"><img src="/img/avatar_hu17946783734494809016.png" alt="">Carlos Hu</a>
+<nav><a href="/zh-cn/" class="">首页</a><a href="/zh-cn/projects/" class="active">项目</a><a href="/zh-cn/archives/" class="">笔记</a><a href="/zh-cn/about/" class="">关于</a></nav><div class="tools"><a href="/projects/sciml-bench/">EN</a><button id="theme" aria-label="切换明暗主题">◐</button></div></header>
+<main><article class="project">
+<div class="eyebrow">SCIENTIFIC MACHINE LEARNING</div><h1>SciML Bench</h1>
+<p>用 CPU 训练一维 PINN 与 FBPINN，在 Poisson、多尺度与 Burgers 方程上对比均匀采样、全局 RAD 和子域配额 RAD。</p>
+<a class="btn" href="https://github.com/ada-jh4026/sciml-bench">源码与运行说明 ↗</a>
+<h2>各子域分到的点均匀吗？</h2>
+<p>拖动滑块查看一次 Burgers 实验的 20 轮采样。每条柱表示实际点数除以均匀采样预期点数，1 为均匀基准。重叠区的点会计入多个子域。</p>
+<div class="demo"><small>FBPINN · QUOTA RAD · ν = 0.03 · SEED 11</small>
+<div id="bars" aria-live="polite"></div><label for="round">采样轮次 <output id="step"></output></label>
+<input type="range" id="round" min="0" max="19" value="19"></div>
+<p>此处回放已保存的实验结果。要训练模型或比较多个种子，请在本地启动双语看板。</p>
+<pre>git clone https://github.com/ada-jh4026/sciml-bench.git
+cd sciml-bench
+python -m pip install -r requirements.txt
+python -m streamlit run dashboard/app.py</pre>
+<a href="/assets/dashboard.png"><img src="/assets/dashboard.png" alt="SciML Bench dashboard"></a></article></main>
+<footer><span>© Carlos Hu</span><a href="https://github.com/ada-jh4026">GitHub ↗</a><a href="https://space.bilibili.com/40617058">Bilibili ↗</a><a href="/zh-cn/index.xml">RSS</a></footer></body></html>

@@ -1,11 +1,1 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>Categories on Carlos_Hu</title>
-        <link>https://ada-jh4026.github.io/zh-cn/categories/</link>
-        <description>Recent content in Categories on Carlos_Hu</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <copyright>Carloss_Hu</copyright><atom:link href="https://ada-jh4026.github.io/zh-cn/categories/index.xml" rel="self" type="application/rss+xml" />
-    </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><title>Carlos Hu</title><link>https://ada-jh4026.github.io/</link><description>Study notes</description><item><title>01   Floating-point arithmetic &amp; Python basics</title><link>https://ada-jh4026.github.io/p/npp-lecture1-review/</link><guid>https://ada-jh4026.github.io/p/npp-lecture1-review/</guid></item><item><title>02   NumPy &amp; Pandas</title><link>https://ada-jh4026.github.io/p/npp-lecture2-review/</link><guid>https://ada-jh4026.github.io/p/npp-lecture2-review/</guid></item><item><title>03   Debugging Python</title><link>https://ada-jh4026.github.io/p/npp-lecture3-review/</link><guid>https://ada-jh4026.github.io/p/npp-lecture3-review/</guid></item><item><title>04   Data structures, classes &amp; deep learning</title><link>https://ada-jh4026.github.io/p/npp-lecture4-review/</link><guid>https://ada-jh4026.github.io/p/npp-lecture4-review/</guid></item><item><title>LLMs from scratch: tokenization &amp; embeddings</title><link>https://ada-jh4026.github.io/p/llm-lecture1/</link><guid>https://ada-jh4026.github.io/p/llm-lecture1/</guid></item><item><title>Prediction with Markov chains</title><link>https://ada-jh4026.github.io/p/marcov_chain_prediction_algorithm/</link><guid>https://ada-jh4026.github.io/p/marcov_chain_prediction_algorithm/</guid></item><item><title>Disease detection: a project log</title><link>https://ada-jh4026.github.io/p/disease-detection-program-logbookcontinuously_updated/</link><guid>https://ada-jh4026.github.io/p/disease-detection-program-logbookcontinuously_updated/</guid></item></channel></rss>

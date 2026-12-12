@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SciML Bench · Carlos Hu</title><link rel="canonical" href="https://ada-jh4026.github.io/projects/sciml-bench/">
+<link rel="icon" href="/img/avatar_hu17946783734494809016.png"><link rel="alternate" type="application/rss+xml" href="/index.xml">
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script></head>
+<body><header><a class="brand" href="/"><img src="/img/avatar_hu17946783734494809016.png" alt="">Carlos Hu</a>
+<nav><a href="/" class="">Home</a><a href="/projects/" class="active">Projects</a><a href="/archives/" class="">Notes</a><a href="/about/" class="">About</a></nav><div class="tools"><a href="/zh-cn/projects/sciml-bench/">中文</a><button id="theme" aria-label="Toggle theme">◐</button></div></header>
+<main><article class="project">
+<div class="eyebrow">SCIENTIFIC MACHINE LEARNING</div><h1>SciML Bench</h1>
+<p>Train 1D PINNs and FBPINNs on a CPU. Compare uniform sampling, global RAD and subdomain quota RAD on Poisson, multiscale and Burgers equations.</p>
+<a class="btn" href="https://github.com/ada-jh4026/sciml-bench">Source & setup ↗</a>
+<h2>How evenly are points distributed?</h2>
+<p>Drag through 20 sampling rounds from a Burgers run. Each bar shows the actual count divided by the count expected under uniform sampling. A ratio of 1 is the uniform baseline. Overlapping regions share points.</p>
+<div class="demo"><small>FBPINN · QUOTA RAD · ν = 0.03 · SEED 11</small>
+<div id="bars" aria-live="polite"></div><label for="round">Round <output id="step"></output></label>
+<input type="range" id="round" min="0" max="19" value="19"></div>
+<p>This preview replays recorded results. Run the bilingual dashboard locally to train a model or compare seeds.</p>
+<pre>git clone https://github.com/ada-jh4026/sciml-bench.git
+cd sciml-bench
+python -m pip install -r requirements.txt
+python -m streamlit run dashboard/app.py</pre>
+<a href="/assets/dashboard.png"><img src="/assets/dashboard.png" alt="SciML Bench dashboard"></a></article></main>
+<footer><span>© Carlos Hu</span><a href="https://github.com/ada-jh4026">GitHub ↗</a><a href="https://space.bilibili.com/40617058">Bilibili ↗</a><a href="/index.xml">RSS</a></footer></body></html>
