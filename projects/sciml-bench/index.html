@@ -11,11 +11,13 @@
 <div class="eyebrow">SCIENTIFIC MACHINE LEARNING</div><h1>SciML Bench</h1>
 <p>Train 1D PINNs and FBPINNs on a CPU. Compare uniform sampling, global RAD and subdomain quota RAD on Poisson, multiscale and Burgers equations.</p>
 <a class="btn" href="https://github.com/ada-jh4026/sciml-bench">Source & setup ↗</a>
+<a class="more" href="#log">Project log ↓</a>
 <h2>How evenly are points distributed?</h2>
 <p>Drag through 20 sampling rounds from a Burgers run. Each bar shows the actual count divided by the count expected under uniform sampling. A ratio of 1 is the uniform baseline. Overlapping regions share points.</p>
 <div class="demo"><small>FBPINN · QUOTA RAD · ν = 0.03 · SEED 11</small>
 <div id="bars" aria-live="polite"></div><label for="round">Round <output id="step"></output></label>
 <input type="range" id="round" min="0" max="19" value="19"></div>
+<section id="log"><small>Project logs · 2026-12-12</small><h3>SciML Bench · Why normalize subdomain counts?</h3><p>I built a bilingual dashboard to compare three sampling strategies for 1D PINNs and FBPINNs. In the final Burgers sampling round, D0 received 38 points and D1 received 87. Their uniform expectations were 40.53 and 81.07. The normalized loads were much closer, at 0.94 and 1.07. I’ll look for sustained dips across rounds before calling a subdomain starved.</p></section>
 <p>This preview replays recorded results. Run the bilingual dashboard locally to train a model or compare seeds.</p>
 <pre>git clone https://github.com/ada-jh4026/sciml-bench.git
 cd sciml-bench

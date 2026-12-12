@@ -18,6 +18,45 @@ notes = [
  ('disease-detection-program-logbookcontinuously_updated',3,'Disease detection: a project log','疾病检测项目开发日志'),
 ]
 topics = [('Scientific Python','科学计算'),('Language models','语言模型'),('Probability','概率模型'),('Project logs','项目日志')]
+catalog = [
+    (('Machine learning & data', '机器学习与数据分析'), [
+        ('DeepSeek-R1-Distill-Qwen-1.5B-4-bit-QLoRA-COT', 'DeepSeek CoT Lab', 'QLoRA',
+         'Test whether shorter, verified reasoning traces preserve math accuracy at a fixed training budget.',
+         '固定训练词元预算，研究较短且答案经过验证的推理链能否保留数学解题准确率。'),
+        ('BLG-Bin-2026MSI-', 'Bin · MSI 2026', 'Python',
+         'Track how topics and sentiment around esports player Bin change on Weibo.',
+         '用关键词、主题模型和情感时间序列分析微博上围绕电竞选手 Bin 的讨论。'),
+    ]),
+    (('Applications & tools', '应用与工具'), [
+        ('NooNooBook', 'NooNooBook', 'Flutter · Python',
+         'Annotate PDFs, follow live interpretation and generate study summaries.',
+         '把 PDF 批注、实时口译和 AI 摘要放进同一个学习工作区。'),
+        ('HCI-POSTURE-DETECTION', 'PostureGuard', 'TypeScript',
+         'Use computer vision and subtle screen-edge cues to flag changes in neck angle.',
+         '用计算机视觉检测颈部倾角，通过屏幕边缘的颜色变化提醒坐姿。'),
+        ('logistics-load-planner', 'Logistics Load Planner', 'Python',
+         'A team prototype that plans delivery routes, 3D packing and unloading order on simulated orders.',
+         '团队参赛原型，基于模拟订单规划配送路线、三维装箱和卸货顺序。'),
+        ('Disk-Space-Assistant', 'Disk Space Assistant', 'Windows · Python',
+         'Explore disk usage by folder and review files before moving them to the Recycle Bin.',
+         '逐层查看 Windows 目录占用，确认后将选中文件移至回收站。'),
+    ]),
+    (('Coursework', '课程实践'), [
+        ('EDSML-PREP', 'EDSML Prep', 'Jupyter',
+         'Python, mathematics and tooling exercises for environmental data science and machine learning.',
+         '面向环境数据科学与机器学习的 Python、数学和开发工具练习。'),
+        ('OOAD', 'Room Management · OOAD', 'Java',
+         'Explore object-oriented design through room registration, lookup and storage.',
+         '通过客房登记、查询和存储练习面向对象设计。'),
+        ('vaadin_Accommodation', 'Accommodation Rental', 'Vaadin · Spring Boot',
+         'A Java web project for accommodation rentals.', '使用 Vaadin 和 Spring Boot 开发的住宿租赁 Web 项目。'),
+    ]),
+]
+log_path='projects/sciml-bench/#log'
+log_title=('SciML Bench · Why normalize subdomain counts?', 'SciML Bench · 为什么要归一化子域点数？')
+log_text=(
+    'I built a bilingual dashboard to compare three sampling strategies for 1D PINNs and FBPINNs. In the final Burgers sampling round, D0 received 38 points and D1 received 87. Their uniform expectations were 40.53 and 81.07. The normalized loads were much closer, at 0.94 and 1.07. I’ll look for sustained dips across rounds before calling a subdomain starved.',
+    '我搭了一个双语看板，对比一维 PINN 和 FBPINN 的三种采样策略。Burgers 实验最后一轮，D0 只有 38 个点，D1 有 87 个。考虑支集宽度后，两者的均匀预期分别为 40.53 和 81.07，归一化负载为 0.94 和 1.07。接下来我会看哪些子域连续多轮低于基准。')
 urls = []
 def write(path, text):
     p=Path(path.lstrip('/'))
@@ -52,7 +91,7 @@ for slug,*_ in notes:
     articles[slug]=content
 
 def rows():
-    items=''
+    items=f'<a class="row" data-topic="3" href="{root}{log_path}"><small>{t(*topics[3])}</small><strong>{t(*log_title)}</strong><time>2026-12-12</time><span>↗</span></a>'
     for slug,cat,en,cn in notes:
         date='2026-10-08' if cat==0 else '2024-11-29'
         items+=f'<a class="row" data-topic="{cat}" href="/p/{slug}/"><small>{t(*topics[cat])}</small><strong>{html.escape(t(en,cn))}</strong><time>{date}</time><span>↗</span></a>'
@@ -78,8 +117,15 @@ for zh in [True,False]:
 <p>{t('I build tools for scientific computing and write about what I learn from training neural networks.','我做科学计算工具，也记录训练神经网络时遇到的问题和学到的方法。')}</p>
 <a class="btn" href="{root}projects/">{t('Explore projects','查看项目')} ↗</a><a class="more" href="{github}">GitHub ↗</a></div>
 <figure><canvas id="surface" width="1080" height="600" aria-hidden="true"></canvas><figcaption>01 &nbsp; / &nbsp; u(x, t) = sin(πx) exp(−t)</figcaption></figure></section>'''
-    page('',t('Projects & notes','项目与笔记'),hero+f'<h2>{projects} <small>02</small></h2>'+cards+f'<h2>{library} <a href="{root}archives/">{t("Browse all","查看全部")} →</a></h2>'+rows())
-    page('projects/',projects,heading('01 / 02',projects)+cards,'projects/')
+    count=2+sum(len(group) for _,group in catalog)
+    page('',t('Projects & notes','项目与笔记'),hero+f'<h2>{t("Featured projects","精选项目")} <a href="{root}projects/">{t("All projects","全部项目")} ({count}) →</a></h2>'+cards+f'<h2>{library} <a href="{root}archives/">{t("Browse all","查看全部")} →</a></h2>'+rows())
+    directory=''
+    for category,group in catalog:
+        directory+=f'<h2>{t(*category)}</h2><div class="repos">'
+        for name,title,stack,en,cn in group:
+            directory+=f'<a class="card copy" href="{github}/{name}"><small>{stack}</small><h3>{title} <span>↗</span></h3><p>{t(en,cn)}</p></a>'
+        directory+='</div>'
+    page('projects/',projects,heading(t('Featured','精选'),projects)+cards+directory,'projects/')
     filters=''.join(f'<button data-filter="{j}">{t(*pair)}</button>' for j,pair in enumerate(topics))
     page('archives/',library,heading('02 / 02',library)+f'''
 <input id="search" type="search" placeholder="{t('Search titles and full text…','搜索标题或正文…')}" aria-label="{t('Search notes','搜索笔记')}">
@@ -93,18 +139,21 @@ for zh in [True,False]:
 {heading("SCIENTIFIC MACHINE LEARNING","SciML Bench")}
 <p>{t("Train 1D PINNs and FBPINNs on a CPU. Compare uniform sampling, global RAD and subdomain quota RAD on Poisson, multiscale and Burgers equations.","用 CPU 训练一维 PINN 与 FBPINN，在 Poisson、多尺度与 Burgers 方程上对比均匀采样、全局 RAD 和子域配额 RAD。")}</p>
 <a class="btn" href="{repo}">{t('Source & setup','源码与运行说明')} ↗</a>
+<a class="more" href="#log">{t('Project log','项目日志')} ↓</a>
 <h2>{t('How evenly are points distributed?','各子域分到的点均匀吗？')}</h2>
 <p>{t('Drag through 20 sampling rounds from a Burgers run. Each bar shows the actual count divided by the count expected under uniform sampling. A ratio of 1 is the uniform baseline. Overlapping regions share points.','拖动滑块查看一次 Burgers 实验的 20 轮采样。每条柱表示实际点数除以均匀采样预期点数，1 为均匀基准。重叠区的点会计入多个子域。')}</p>
 <div class="demo"><small>FBPINN · QUOTA RAD · ν = 0.03 · SEED 11</small>
 <div id="bars" aria-live="polite"></div><label for="round">{t('Round','采样轮次')} <output id="step"></output></label>
 <input type="range" id="round" min="0" max="19" value="19"></div>
+<section id="log"><small>{t(*topics[3])} · 2026-12-12</small><h3>{t(*log_title)}</h3><p>{t(*log_text)}</p></section>
 <p>{t("This preview replays recorded results. Run the bilingual dashboard locally to train a model or compare seeds.","此处回放已保存的实验结果。要训练模型或比较多个种子，请在本地启动双语看板。")}</p>
 <pre>git clone {repo}.git
 cd sciml-bench
 python -m pip install -r requirements.txt
 python -m streamlit run dashboard/app.py</pre>
 <a href="/assets/dashboard.png"><img src="/assets/dashboard.png" alt="SciML Bench dashboard"></a></article>''','projects/')
-    feed=''
+    link=base+root+log_path
+    feed=f'<item><title>{t(*log_title)}</title><link>{link}</link><guid>{link}</guid><description>{t(*log_text)}</description></item>'
     for slug,cat,en,cn in notes:
         url=f'{base}/p/{slug}/'
         feed+=f'<item><title>{html.escape(t(en,cn))}</title><link>{url}</link><guid>{url}</guid></item>'
@@ -113,7 +162,7 @@ python -m streamlit run dashboard/app.py</pre>
 math='''<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>'''
-index={}
+index={prefix+'projects/sciml-bench/':' '.join(log_title+log_text).lower() for prefix in ['/','/zh-cn/']}
 for slug,cat,title,_ in notes:
     content=articles[slug]
     index[f'/p/{slug}/']=html.unescape(re.sub('<[^>]+>',' ',content)).lower()

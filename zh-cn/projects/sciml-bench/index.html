@@ -11,11 +11,13 @@
 <div class="eyebrow">SCIENTIFIC MACHINE LEARNING</div><h1>SciML Bench</h1>
 <p>用 CPU 训练一维 PINN 与 FBPINN，在 Poisson、多尺度与 Burgers 方程上对比均匀采样、全局 RAD 和子域配额 RAD。</p>
 <a class="btn" href="https://github.com/ada-jh4026/sciml-bench">源码与运行说明 ↗</a>
+<a class="more" href="#log">项目日志 ↓</a>
 <h2>各子域分到的点均匀吗？</h2>
 <p>拖动滑块查看一次 Burgers 实验的 20 轮采样。每条柱表示实际点数除以均匀采样预期点数，1 为均匀基准。重叠区的点会计入多个子域。</p>
 <div class="demo"><small>FBPINN · QUOTA RAD · ν = 0.03 · SEED 11</small>
 <div id="bars" aria-live="polite"></div><label for="round">采样轮次 <output id="step"></output></label>
 <input type="range" id="round" min="0" max="19" value="19"></div>
+<section id="log"><small>项目日志 · 2026-12-12</small><h3>SciML Bench · 为什么要归一化子域点数？</h3><p>我搭了一个双语看板，对比一维 PINN 和 FBPINN 的三种采样策略。Burgers 实验最后一轮，D0 只有 38 个点，D1 有 87 个。考虑支集宽度后，两者的均匀预期分别为 40.53 和 81.07，归一化负载为 0.94 和 1.07。接下来我会看哪些子域连续多轮低于基准。</p></section>
 <p>此处回放已保存的实验结果。要训练模型或比较多个种子，请在本地启动双语看板。</p>
 <pre>git clone https://github.com/ada-jh4026/sciml-bench.git
 cd sciml-bench
